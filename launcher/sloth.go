@@ -150,6 +150,8 @@ func valToString(item any) (ret string) {
 			ret = NewGid(raw).String()
 		case "mkdir":
 			ret = NewMkdir(raw).String()
+		case "touch":
+			ret = NewTouch(raw).String()
 		default:
 			panic("Unknown type: \"" + raw["type"].(string) + "\"")
 		}
@@ -170,4 +172,26 @@ func readJsonArgs(filename string) (args []string, err error) {
 		args = append(args, valToString(item))
 	}
 	return
+}
+
+type Touch struct {
+	Type string
+	File string
+}
+
+func NewTouch(raw JsonRaw) (m Touch) {
+	m.Type = "touch"
+	m.File = valToString(raw["file"])
+	return
+}
+
+func (m Touch) String() string {
+	file, err := os.OpenFile(m.File, os.O_RDONLY | os.O_CREATE, 0644)
+	if err != nil {
+		fmt.Println(err)
+	}
+	if err := file.Close(); err != nil {
+		fmt.Println(err)
+	}
+	return m.File
 }
