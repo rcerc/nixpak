@@ -10,6 +10,7 @@ lib.evalModules {
 
     ./app.nix
     ./bubblewrap.nix
+    ./camera.nix
     ./pasta.nix
     ./dbus.nix
     ./wayland-proxy.nix
