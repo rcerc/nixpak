@@ -39,6 +39,8 @@
             (sloth.concat' sloth.runtimeDir "/doc/by-app/${config.flatpak.appId}")
             (sloth.concat' sloth.runtimeDir "/doc")
           ]
+          (sloth.mkdir
+            (sloth.concat [ sloth.runtimeDir "/app/" config.flatpak.appId]))
         ];
         bind.ro = [
           (sloth.concat' sloth.xdgConfigHome "/gtk-2.0")
